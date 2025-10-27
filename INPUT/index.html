@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <H2>Form input</H2>
+    <form action="input.php" onsubmit="return validateForm()" method="post">
+        <label for="kecamatan">kecamatan:</label><br>
+        <input type="text" id="kecamatan" name="kecamatan" value=""><br>
+        <label for="longitude">longitude:</label><br>
+        <input type="text" id="longitude" name="longitude" value=""><br>
+        <label for="latitude">latitude:</label><br>
+        <input type="text" id="latitude" name="latitude" value=""><br>
+        <label for="luas">luas:</label><br>
+        <input type="text" id="luas" name="luas" value=""><br>
+        <label for="jumlah_penduduk">jumlah_penduduk:</label><br>
+        <input type="text" id="jumlah_penduduk" name="jumlah_penduduk" value=""><br>
+        <input type="submit" value="Submit">
+    </form>
+    <p id="informasi"></p>
+    <script>
+        function validateForm() {
+            let kecamatan = document.getElementById("kecamatan").value;
+            if (kecamatan == "") {
+                let text = "Kecamatan harus diisi.";
+                event.preventDefault();
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+            let longitude = document.getElementById("longitude").value;
+            if (longitude == "") {
+                let text = "longitude harus diisi.";
+                event.preventDefault();
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+            let latitude = document.getElementById("latitude").value;
+            if (latitude == "") {
+                let text = "latitude harus diisi.";
+                event.preventDefault();
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+            let luas = document.getElementById("luas").value;
+            let text = "";
+            if (isNaN(luas) || luas <= 0) {
+                text = "Luas harus berupa angka positif.";
+                event.preventDefault();
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+            let jumlah_penduduk = document.getElementById("jumlah_penduduk").value;
+            if (jumlah_penduduk == "") {    
+                text = "jumlah_penduduk harus diisi.";
+                event.preventDefault();
+                document.getElementById("informasi").innerHTML = text;
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+
+</html>
