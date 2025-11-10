@@ -4,50 +4,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Input Data Kecamatan</title>
+    <!-- Import font dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Mengatur style dasar untuk body */
+        body {
+            font-family: 'Orbitron', sans-serif; /* Menggunakan font Orbitron */
+            background-color: #0D0221; /* Warna background gelap */
+            background-image: url('https://wallpapercave.com/wp/wp2742923.jpg'); /* Gambar background futuristik */
+            color: #00F0FF; /* Warna teks cyan terang */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        /* Mengatur style untuk kontainer form */
+        .container {
+            width: 50%;
+            padding: 40px;
+            background-color: rgba(13, 2, 33, 0.8); /* Background semi-transparan */
+            border: 2px solid #FF00FF; /* Border pink terang */
+            border-radius: 10px;
+        }
+        /* Mengatur style untuk judul form */
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: #FF00FF; /* Warna pink terang */
+        }
+        /* Mengatur style untuk label input */
+        label {
+            display: block;
+            margin-top: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Mengatur style untuk input teks */
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background-color: rgba(0, 240, 255, 0.1); /* Background cyan semi-transparan */
+            border: 1px solid #FF00FF; /* Border pink terang */
+            color: #00F0FF; /* Warna teks cyan terang */
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+            margin-top: 5px;
+        }
+        /* Mengatur style untuk tombol submit */
+        input[type="submit"] {
+            background-color: #FF00FF; /* Background pink terang */
+            color: #0D0221; /* Warna teks gelap */
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2em;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+        /* Mengatur style saat tombol submit di-hover */
+        input[type="submit"]:hover {
+            background-color: #00F0FF; /* Background cyan terang */
+            color: #0D0221; /* Warna teks gelap */
+        }
+        /* Mengatur style untuk pesan informasi/error */
+        #informasi {
+            color: #FF00FF; /* Warna pink terang */
+            margin-top: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+    </style>
 </head>
 
 <body>
-    <H2>Form input</H2>
-    <form action="input.php" onsubmit="return validateForm()" method="post">
-        <label for="kecamatan">kecamatan:</label><br>
-        <input type="text" id="kecamatan" name="kecamatan" value=""><br>
-        <label for="longitude">longitude:</label><br>
-        <input type="text" id="longitude" name="longitude" value=""><br>
-        <label for="latitude">latitude:</label><br>
-        <input type="text" id="latitude" name="latitude" value=""><br>
-        <label for="luas">luas:</label><br>
-        <input type="text" id="luas" name="luas" value=""><br>
-        <label for="jumlah_penduduk">jumlah_penduduk:</label><br>
-        <input type="text" id="jumlah_penduduk" name="jumlah_penduduk" value=""><br>
-        <input type="submit" value="Submit">
-    </form>
-    <p id="informasi"></p>
+    <div class="container">
+        <h2>Form input</h2>
+        <!-- Form untuk mengirim data ke input.php menggunakan metode POST -->
+        <form action="input.php" onsubmit="return validateForm()" method="post">
+            <label for="kecamatan">kecamatan:</label>
+            <input type="text" id="kecamatan" name="kecamatan" value="">
+            <label for="longitude">longitude:</label>
+            <input type="text" id="longitude" name="longitude" value="">
+            <label for="latitude">latitude:</label>
+            <input type="text" id="latitude" name="latitude" value="">
+            <label for="luas">luas:</label>
+            <input type="text" id="luas" name="luas" value="">
+            <label for="jumlah_penduduk">jumlah_penduduk:</label>
+            <input type="text" id="jumlah_penduduk" name="jumlah_penduduk" value="">
+            <input type="submit" value="Submit">
+        </form>
+        <!-- Paragraf untuk menampilkan pesan validasi -->
+        <p id="informasi"></p>
+    </div>
     <script>
+        // --- VALIDASI FORM ---
         function validateForm() {
+            // Mengambil nilai dari setiap input
             let kecamatan = document.getElementById("kecamatan").value;
+            // Memeriksa apakah input kecamatan kosong
             if (kecamatan == "") {
                 let text = "Kecamatan harus diisi.";
-                event.preventDefault();
-                document.getElementById("informasi").innerHTML = text;
+                event.preventDefault(); // Mencegah form disubmit
+                document.getElementById("informasi").innerHTML = text; // Menampilkan pesan error
                 return false;
             }
             let longitude = document.getElementById("longitude").value;
-            if (longitude == "") {
-                let text = "longitude harus diisi.";
+            // Memeriksa apakah longitude kosong atau bukan angka
+            if (longitude == "" || isNaN(longitude)) {
+                let text = "Longitude harus berupa angka.";
                 event.preventDefault();
                 document.getElementById("informasi").innerHTML = text;
                 return false;
             }
             let latitude = document.getElementById("latitude").value;
-            if (latitude == "") {
-                let text = "latitude harus diisi.";
+            // Memeriksa apakah latitude kosong atau bukan angka
+            if (latitude == "" || isNaN(latitude)) {
+                let text = "Latitude harus berupa angka.";
                 event.preventDefault();
                 document.getElementById("informasi").innerHTML = text;
                 return false;
             }
             let luas = document.getElementById("luas").value;
             let text = "";
+            // Memeriksa apakah luas bukan angka atau bernilai negatif/nol
             if (isNaN(luas) || luas <= 0) {
                 text = "Luas harus berupa angka positif.";
                 event.preventDefault();
@@ -55,12 +142,14 @@
                 return false;
             }
             let jumlah_penduduk = document.getElementById("jumlah_penduduk").value;
-            if (jumlah_penduduk == "") {    
-                text = "jumlah_penduduk harus diisi.";
+            // Memeriksa apakah jumlah penduduk bukan angka atau bernilai negatif/nol
+            if (isNaN(jumlah_penduduk) || jumlah_penduduk <= 0) {    
+                text = "Jumlah penduduk harus berupa angka positif.";
                 event.preventDefault();
                 document.getElementById("informasi").innerHTML = text;
                 return false;
             }
+            // Jika semua validasi berhasil
             return true;
         }
     </script>
